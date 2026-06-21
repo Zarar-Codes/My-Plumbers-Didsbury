@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F4F1FA] font-sans text-[#332F3A] antialiased;
+  }
+
+  ::selection {
+    @apply bg-[#7C3AED]/20 text-[#332F3A];
+  }
+}
+
+@layer components {
+  .card-clay {
+    @apply bg-white/70 backdrop-blur-xl rounded-[32px] shadow-clay-card transition-all duration-500 ease-out;
+  }
+
+  .card-clay-hover {
+    @apply card-clay hover:-translate-y-2 hover:shadow-clay-card-hover;
+  }
+
+  .btn-clay {
+    @apply inline-flex items-center justify-center rounded-[20px] font-display font-bold tracking-wide
+           transition-all duration-200 ease-out h-14 px-8
+           focus-visible:ring-4 focus-visible:ring-[#7C3AED]/30 focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+
+  .btn-clay-primary {
+    @apply btn-clay bg-gradient-to-br from-[#A78BFA] to-[#7C3AED] text-white shadow-clay-button
+           hover:-translate-y-1 hover:shadow-clay-button-hover
+           active:scale-[0.92] active:shadow-clay-pressed;
+  }
+
+  .btn-clay-secondary {
+    @apply btn-clay bg-white text-[#332F3A] shadow-clay-button
+           hover:-translate-y-1 hover:shadow-clay-button-hover
+           active:scale-[0.92] active:shadow-clay-pressed;
+  }
+
+  .input-clay {
+    @apply flex w-full border-0 bg-[#EFEBF5] rounded-[20px] px-6 py-4 h-16
+           text-[#332F3A] text-lg shadow-clay-pressed placeholder:text-[#635F69]/60
+           transition-all duration-200 ease-out
+           focus:bg-white focus:ring-4 focus:ring-[#7C3AED]/20 focus:shadow-clay-button focus:outline-none;
+  }
+
+  .icon-orb {
+    @apply rounded-2xl flex items-center justify-center shadow-clay-pressed-sm bg-[#F4F1FA];
+  }
+
+  .section-title-clay {
+    @apply font-display font-black text-4xl sm:text-5xl md:text-6xl text-[#332F3A] tracking-tight leading-[1.1];
+  }
+
+  .section-subtitle-clay {
+    @apply text-[#635F69] text-lg max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .clay-text-gradient {
+    @apply bg-gradient-to-r from-[#332F3A] via-[#7C3AED] to-[#DB2777] bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-clay-float,
+    .animate-clay-float-delayed,
+    .animate-clay-float-slow,
+    .animate-clay-breathe,
+    .animate-glow-pulse {
+      animation: none !important;
+    }
+  }
+}

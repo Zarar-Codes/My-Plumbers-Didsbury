@@ -1,12 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Send, AlertCircle } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 import CheckmarkAnimation from './CheckmarkAnimation';
-
-const SERVICE_ID = 'service_placeholder';
-const TEMPLATE_ID = 'template_placeholder';
-const PUBLIC_KEY = 'placeholder_key';
 
 interface FormData {
   name: string;
@@ -35,18 +30,25 @@ export default function ContactForm() {
     const error = validate();
     if (error) { alert(error); return; }
     setStatus('sending');
+
     try {
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
-        from_name: formData.name,
-        from_email: formData.email,
-        phone: formData.phone,
-        service: formData.service,
-        message: formData.message,
-        to_email: 'zararahmed2024@gmail.com',
-      }, PUBLIC_KEY);
+      const res = await fetch('https://formsubmit.co/ajax/zararahmed2024@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service || 'Not specified',
+          message: formData.message,
+        }),
+      });
+
+      if (!res.ok) throw new Error('Send failed');
+
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', service: '', message: '' });
-      setTimeout(() => setStatus('idle'), 5000);
+      setTimeout(() => setStatus('idle'), 6000);
     } catch {
       setStatus('error');
       setTimeout(() => setStatus('idle'), 5000);
